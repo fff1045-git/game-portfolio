@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>송병훈 · 게임 기획 포트폴리오</title>
+<meta name="description" content="게임 기획 · PD 송병훈의 포트폴리오. PC·온라인·콘솔에서 모바일 캐주얼, AI 개발까지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#fbf6f1; --paper:#ffffff; --ink:#2b2523; --sub:#6d625d; --line:#eadfd6;
+  --peach:#f6b39c; --peach-d:#e07a5f; --mint:#7cc5a6; --blue:#3d7fd6; --chip:#fdeee6;
+  --shadow:0 6px 24px rgba(120,70,50,.10);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+a{color:var(--blue)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(90deg,#f7b8a1 0%,#f7b8a1 34%,rgba(247,184,161,.85) 44%,rgba(247,184,161,0) 58%),url(img/hero.webp) right center/auto 100% no-repeat,#f7b8a1;min-height:440px;display:flex;align-items:center}
+.hero .wrap{width:100%}
+.hero-text{max-width:520px;padding:56px 0}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.75);color:var(--peach-d);font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:14px 0 10px;letter-spacing:-.02em}
+.hero p{margin:0 0 18px;color:#4a3a35;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.85);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600}
+.pdf-btn{display:inline-flex;align-items:center;gap:6px;margin-top:20px;background:var(--ink);color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:700;font-size:15px}
+.pdf-btn:hover{background:#000}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(251,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{display:flex;gap:6px;overflow-x:auto;margin:0;padding:10px 0;list-style:none}
+nav.toc a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--chip);outline:none}
+
+/* sections */
+section{padding:56px 0 8px;scroll-margin-top:56px}
+.sec-head{margin-bottom:24px}
+.sec-num{color:var(--peach-d);font-weight:800;font-size:15px}
+.sec-head h2{font-size:30px;margin:2px 0 4px;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--sub)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card-body{padding:18px 20px 20px}
+.card h3{font-size:21px;margin:0 0 2px;letter-spacing:-.01em}
+.engine{font-size:14px;color:var(--sub);font-weight:600}
+.desc{margin:6px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;padding:0;list-style:none}
+.tags li{font-size:13px;background:var(--chip);color:#8a4b39;border-radius:8px;padding:2px 10px;font-weight:600}
+.tags li.pub{background:#e6f4ee;color:#2f7a5a}
+
+/* video facade */
+.video{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+.video.tall{aspect-ratio:9/16;max-height:620px;margin:0 auto;width:100%}
+.video img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.video:hover img{transform:scale(1.03)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border:0;border-radius:14px;background:#ff0033;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.playbtn svg{width:26px;height:26px;fill:#fff;margin-left:3px}
+.video:hover .playbtn,.playbtn:focus-visible{background:#e0002b;outline:3px solid #fff}
+.print-link,.print-only{display:none}
+
+/* playable game */
+.game{display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fffaf7}
+.game .thumb{flex:0 0 auto;width:104px;height:72px;border-radius:10px;overflow:hidden;background:#eee}
+.game .thumb.tall{width:56px;height:96px}
+.game .thumb img{width:100%;height:100%;object-fit:cover}
+.game .info{flex:1;min-width:0}
+.game .info strong{display:block;font-size:15px}
+.game .info small{color:var(--sub);font-size:13px}
+.play{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:0;background:var(--mint);color:#fff;font:inherit;font-weight:800;font-size:15px;padding:10px 16px;border-radius:12px;cursor:pointer}
+.play svg{width:14px;height:14px;fill:#fff}
+.play:hover,.play:focus-visible{background:#5fb08e;outline:none}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,14,12,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .box{display:flex;flex-direction:column;width:min(1280px,96vw);height:min(860px,92vh);background:#111;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal.tall .box{width:min(96vw,max(440px,calc((92vh - 48px) * 9 / 16)))}
+.modal .bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1b1b1b;color:#fff}
+.modal .bar strong{flex:1;min-width:0;font-size:15px;padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal .bar button,.modal .bar a{font:inherit;font-size:13px;font-weight:600;color:#fff;background:#333;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none}
+.modal .bar button:hover,.modal .bar a:hover,.modal .bar button:focus-visible{background:#555;outline:none}
+.modal .frame{flex:1;position:relative;background:#fff}
+.modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal .note{font-size:12px;color:#ffd166;padding:0 6px;white-space:nowrap}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery figure{position:relative;margin:0;background:var(--paper);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{position:absolute;left:8px;bottom:8px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.9)}
+
+/* mobile casual */
+.game-row{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:26px}
+.game-row h3{font-size:24px;margin:0;letter-spacing:-.01em}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.stat{background:var(--chip);border-radius:12px;padding:8px 14px}
+.stat b{display:block;font-size:20px;color:var(--peach-d);line-height:1.2}
+.stat span{font-size:13px;color:var(--sub)}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:12px}
+.shots img{border-radius:10px;width:100%;height:100%;object-fit:cover}
+.store{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;font-size:15px;margin-top:6px}
+.store:hover{text-decoration:underline}
+.media-col{display:flex;flex-direction:column;gap:12px}
+.media-col .main-img{border-radius:12px}
+
+footer{margin-top:48px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--sub);font-size:14px;text-align:center}
+
+@media (max-width:860px){
+  .grid2,.game-row{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .hero{background-position:70% center;min-height:360px}
+  .hero-text{background:rgba(255,240,232,.82);padding:24px;border-radius:16px;margin:40px 0}
+}
+
+/* print / PDF */
+@media print{
+  @page{size:A4 landscape;margin:9mm}
+  html,body{background:#fff;font-size:12px}
+  nav.toc,.playbtn,.play,.modal,.pdf-btn{display:none!important}
+  .hero{min-height:178mm;break-after:page;border-radius:14px}
+  .hero-text{padding:24px 0}
+  .hero h1{font-size:46px;margin:12px 0 10px}
+  .hero p{font-size:16px;margin-bottom:14px}
+  section{padding:14px 0 0}
+  #ai-solo,#ai-collab,#mobile{break-before:page}
+  .sec-head{margin-bottom:12px;break-after:avoid}
+  .sec-head h2{font-size:24px}
+  .grid2{grid-template-columns:repeat(3,1fr);gap:12px}
+  #ai-solo .grid2{grid-template-columns:repeat(4,1fr)}
+  .gallery{grid-template-columns:repeat(4,1fr)!important}
+  .card-body{padding:10px 12px 12px}
+  .desc{margin:4px 0 6px}
+  .gallery{gap:8px}
+  .gallery img{aspect-ratio:16/10}
+  .card,.game-row,.game{break-inside:avoid;box-shadow:none;border:1px solid var(--line)}
+  .gallery figure{box-shadow:none;border:1px solid var(--line)}
+  #pc{break-inside:avoid}
+  .game-row{grid-template-columns:1.15fr 1fr;margin-bottom:14px;padding:14px}
+  .video.tall{max-height:none;width:100%;aspect-ratio:16/9}
+  .video.tall img{object-fit:contain}
+  .card h3{font-size:17px}
+  .print-link{display:block;font-size:10px;padding:4px 16px 0;word-break:break-all}
+  .game .info small.print-only{display:block}
+  .game{margin-top:8px;padding:8px;flex-wrap:wrap}
+  .game .thumb{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow">게임 기획 · PD · 25년</span>
+      <h1>송병훈<br>게임 기획 포트폴리오</h1>
+      <p>PC 패키지부터 온라인, 콘솔, 모바일 캐주얼 퍼즐, 그리고 AI를 활용한 개발까지 다양한 플랫폼과 장르의 게임을 기획해 왔습니다.</p>
+      <ul class="chips">
+        <li>매치3 · 블록 퍼즐</li><li>라이브 데이터 기획</li><li>AI 1인 · 협업 개발</li>
+      </ul>
+      <a class="pdf-btn" href="portfolio.pdf" target="_blank" rel="noopener">PDF로 보기</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap"><ul>
+    <li><a href="#pc">1. PC &amp; 온라인 게임</a></li>
+    <li><a href="#ai-solo">2. AI 1인 개발</a></li>
+    <li><a href="#ai-collab">3. AI 협업 개발</a></li>
+    <li><a href="#mobile">4. 모바일 캐주얼 게임</a></li>
+  </ul></div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="pc">
+  <div class="sec-head">
+    <div class="sec-num">01</div>
+    <h2>PC &amp; 온라인 게임</h2>
+    <p>PC 게임, 온라인, 콘솔 게임까지 다양한 플랫폼과 장르의 게임 기획</p>
+  </div>
+  <div class="gallery">
+    <figure><img src="img/pc_baekgu.webp" alt="하얀 마음 백구 패키지"><figcaption>하얀 마음 백구</figcaption></figure>
+    <figure><img src="img/pc_whiteday.webp" alt="화이트데이"><figcaption>화이트데이</figcaption></figure>
+    <figure><img src="img/pc_rappelz.webp" alt="라펠즈"><figcaption>라펠즈</figcaption></figure>
+    <figure><img src="img/pc_infinity.webp" alt="인피니티 온라인"><figcaption>인피니티 온라인</figcaption></figure>
+    <figure><img src="img/pc_3.webp" alt="PC·온라인 게임 화면"></figure>
+    <figure><img src="img/pc_4.webp" alt="PC·온라인 게임 화면"></figure>
+    <figure><img src="img/pc_7.webp" alt="온라인 게임 화면"></figure>
+    <figure><img src="img/pc_koongpa.webp" alt="쿵파"><figcaption>쿵파</figcaption></figure>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="ai-solo">
+  <div class="sec-head">
+    <div class="sec-num">02</div>
+    <h2>AI 1인 개발</h2>
+    <p>AI로 기획 · 아트 · 개발을 혼자 진행한 게임</p>
+  </div>
+  <div class="grid2">
+    <article class="card">
+      <div class="video" data-yt="ZABSp9t_gjs"></div>
+      <div class="card-body">
+        <h3>사커킹 <span class="engine">Unity</span></h3>
+        <p class="desc">3D 축구 커리어 &amp; 감독 모드 게임</p>
+        <ul class="tags"><li class="pub">퍼블리셔 액션핏과 계약</li></ul>
+      </div>
+    </article>
+    <article class="card">
+      <div class="video" data-yt="Fb8VmKGA8Ac"></div>
+      <div class="card-body">
+        <h3>브릭 디펜스 <span class="engine">Unity</span></h3>
+        <p class="desc">벽돌 깨기 + 디펜스 게임</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="video" data-yt="umbJu92mVQ8"></div>
+      <div class="card-body">
+        <h3>마법사 월드 <span class="engine">Godot</span></h3>
+        <p class="desc">복셀 아트 스타일의 Idle RPG</p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="video" data-yt="1PuVCVWx6dI"></div>
+      <div class="card-body">
+        <h3>게임 놀이터 플랫폼 <span class="engine">HTML5</span></h3>
+        <p class="desc">캐주얼 게임 플랫폼</p>
+        <div class="game" data-src="https://fff1045-git.github.io/nolliteo/" data-shape="wide">
+          <div class="thumb"><img src="img/game_nolliteo.webp" alt="게임 놀이터 화면"></div>
+          <div class="info"><strong>HTML5 프로토타입</strong><small>이 페이지에서 바로 플레이</small><small class="url print-only">fff1045-git.github.io/nolliteo</small></div>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>플레이</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="ai-collab">
+  <div class="sec-head">
+    <div class="sec-num">03</div>
+    <h2>AI 협업 개발</h2>
+    <p>AI를 활용해 팀과 함께 만든 게임 (괄호는 본인 담당 비율)</p>
+  </div>
+  <div class="grid2">
+    <article class="card">
+      <div class="video" data-yt="3zJokqkkMc0"></div>
+      <div class="card-body">
+        <h3>픽셀 블록 타워 <span class="engine">Unity</span></h3>
+        <p class="desc">블록 픽셀 퍼즐 게임</p>
+        <ul class="tags"><li class="pub">퍼블리셔 액션핏과 계약</li><li>기획 100%</li><li>개발 50%</li><li>아트 50%</li></ul>
+        <div class="game" data-src="https://pixel-block-home.pages.dev/" data-shape="tall" data-note="비밀번호 123434">
+          <div class="thumb tall"><img src="img/game_pixeltower.webp" alt="픽셀 블록 타워 화면"></div>
+          <div class="info"><strong>HTML5 프로토타입</strong><small>비밀번호 123434</small><small class="url print-only">pixel-block-home.pages.dev</small></div>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>플레이</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="video" data-yt="wY7fkUxLRSo"></div>
+      <div class="card-body">
+        <h3>몽글마을 <span class="engine">HTML5</span></h3>
+        <p class="desc">3D 타운 게임</p>
+        <ul class="tags"><li>기획 80%</li><li>개발 100%</li><li>아트 80%</li></ul>
+        <div class="game" data-src="https://fff1045-git.github.io/monggeul-village/" data-shape="wide">
+          <div class="thumb"><img src="img/game_monggeul.webp" alt="몽글마을 화면"></div>
+          <div class="info"><strong>HTML5 프로토타입</strong><small>이 페이지에서 바로 플레이</small><small class="url print-only">fff1045-git.github.io/monggeul-village</small></div>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>플레이</button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="video tall" data-yt="50gh1jX2BAI" data-short="1"></div>
+      <div class="card-body">
+        <h3>블럭팡 <span class="engine">Unity</span></h3>
+        <p class="desc">블록 퍼즐 게임</p>
+        <ul class="tags"><li class="pub">액션핏과 계약</li><li>기획 100%</li><li>개발 50%</li><li>아트 50%</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="mobile">
+  <div class="sec-head">
+    <div class="sec-num">04</div>
+    <h2>모바일 캐주얼 게임</h2>
+    <p>글로벌 서비스한 모바일 퍼즐 · 캐주얼 게임 기획</p>
+  </div>
+
+  <article class="game-row">
+    <div>
+      <h3>Jewels Jungle</h3>
+      <ul class="tags"><li class="pub">슈퍼박스</li><li>기획</li></ul>
+      <p class="desc">정글 컨셉의 매치3 퍼즐 게임. 정글 컨셉의 다채로운 장치와 아이템들로 구성했습니다.</p>
+      <div class="stats">
+        <div class="stat"><b>1,300만+</b><span>설치</span></div>
+        <div class="stat"><b>250억</b><span>총 누적 매출</span></div>
+        <div class="stat"><b>44% · 25%</b><span>평균 리텐션 1일 · 7일</span></div>
+      </div>
+      <img class="main-img" src="img/jj_retention.webp" alt="Jewels Jungle 코호트 리텐션 표" style="border-radius:12px">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.superbox.aos.jewelsjungle" target="_blank" rel="noopener">Google Play에서 보기 ↗</a>
+    </div>
+    <div class="media-col">
+      <div class="video" data-yt="Pus_wMu_bFk"></div>
+      <div class="shots"><img src="img/jj_s1.webp" alt="Jewels Jungle 플레이 화면 1"><img src="img/jj_s2.webp" alt="Jewels Jungle 플레이 화면 2"><img src="img/jj_s3.webp" alt="Jewels Jungle 플레이 화면 3"></div>
+    </div>
+  </article>
+
+  <article class="game-row">
+    <div>
+      <h3>Block Ocean</h3>
+      <ul class="tags"><li class="pub">액션핏</li><li>기획</li></ul>
+      <p class="desc">바다 테마의 블록 퍼즐 게임 (blockocean puzzle).</p>
+      <div class="stats"><div class="stat"><b>800만+</b><span>설치</span></div></div>
+      <div class="shots" style="grid-template-columns:2fr 1fr;grid-auto-flow:row"><img src="img/bo_main.webp" alt="Block Ocean 대표 이미지"><img src="img/bo_s1.webp" alt="Block Ocean 플레이 화면"></div>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.actionfit.blockocean1010" target="_blank" rel="noopener">Google Play에서 보기 ↗</a>
+    </div>
+    <div class="media-col">
+      <div class="video" data-yt="T_WZBrUdJnc"></div>
+    </div>
+  </article>
+
+  <article class="game-row">
+    <div>
+      <h3>Jewels Atlantis</h3>
+      <ul class="tags"><li class="pub">액션핏</li><li>기획</li></ul>
+      <p class="desc">전설의 대륙 아틀란티스에서 펼쳐지는 매치3 퍼즐 게임.</p>
+      <div class="stats">
+        <div class="stat"><b>600만+</b><span>설치</span></div>
+        <div class="stat"><b>150억</b><span>총 매출</span></div>
+      </div>
+      <div class="shots" style="grid-template-columns:1fr 2.3fr;grid-auto-flow:row"><img src="img/ja_s1.webp" alt="Jewels Atlantis 플레이 화면"><img src="img/ja_s2.webp" alt="Jewels Atlantis 배경 아트"></div>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.actionfit.atlantis" target="_blank" rel="noopener">Google Play에서 보기 ↗</a>
+    </div>
+    <div class="media-col">
+      <div class="video" data-yt="hlXUVcsqSmc"></div>
+      <img class="main-img" src="img/ja_main.webp" alt="Jewels Atlantis 대표 이미지">
+    </div>
+  </article>
+
+  <article class="game-row">
+    <div>
+      <h3>Ghost Hunter</h3>
+      <ul class="tags"><li class="pub">슈퍼박스</li><li>기획</li></ul>
+      <p class="desc">고스트 사냥꾼 픽셀 배틀 서바이벌 게임. 다양한 고스트들이 등장하는 스테이지로 구성된 캐주얼 서바이벌입니다.</p>
+      <img class="main-img" src="img/gh_main.webp" alt="Ghost Hunter 대표 이미지">
+    </div>
+    <div class="media-col">
+      <img class="main-img" src="img/gh_s1.webp" alt="Ghost Hunter 스테이지 이미지">
+      <div class="shots"><img src="img/gh_s2.webp" alt="Ghost Hunter 플레이 화면 1"><img src="img/gh_s3.webp" alt="Ghost Hunter 플레이 화면 2"><img src="img/gh_s4.webp" alt="Ghost Hunter 플레이 화면 3"></div>
+    </div>
+  </article>
+
+  <article class="game-row">
+    <div>
+      <h3>Jewel Match King</h3>
+      <ul class="tags"><li class="pub">비트망고</li></ul>
+      <p class="desc">비트망고의 매치3 퍼즐 게임.</p>
+      <div class="stats"><div class="stat"><b>600만+</b><span>설치</span></div></div>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.bitmango.go.jewelmatchking&amp;hl=ko" target="_blank" rel="noopener">Google Play에서 보기 ↗</a>
+    </div>
+    <div class="media-col">
+      <div class="shots" style="grid-template-columns:.62fr 1fr 2fr;grid-auto-flow:row"><img src="img/jmk_s1.webp" alt="Jewel Match King 화면 1"><img src="img/jmk_s2.webp" alt="Jewel Match King 화면 2"><img src="img/jmk_s3.webp" alt="Jewel Match King 화면 3"></div>
+    </div>
+  </article>
+
+  <article class="game-row">
+    <div>
+      <h3>머지 미스터리 리조트</h3>
+      <ul class="tags"><li class="pub">슈퍼박스</li><li>메인 기획</li><li>2026년 11월 출시</li></ul>
+      <p class="desc">머지 게임에 미스터리 스토리를 더한 리조트 테마 게임.</p>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.superbox.mergemysteryresort" target="_blank" rel="noopener">Google Play에서 보기 ↗</a>
+    </div>
+    <div class="media-col">
+      <img class="main-img" src="img/mmr_main.webp" alt="머지 미스터리 리조트 스토어 이미지">
+    </div>
+  </article>
+</section>
+</main>
+
+<footer>송병훈 · 게임 기획 / PD 포트폴리오</footer>
+
+<script>
+(function(){
+  var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
+  // YouTube: 썸네일 + 재생 버튼, 누르면 그 자리에서 재생
+  document.querySelectorAll('.video[data-yt]').forEach(function(el){
+    var id=el.dataset.yt, isShort=el.dataset.short;
+    var url=isShort?'https://youtube.com/shorts/'+id:'https://youtu.be/'+id;
+    var title=(el.closest('article').querySelector('h3')||{}).textContent||'영상';
+    el.innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="'+title.trim()+' 영상 썸네일">'+
+      '<button class="playbtn" type="button" aria-label="'+title.trim()+' 영상 재생">'+PLAY+'</button>';
+    var link=document.createElement('a');link.className='print-link';link.href=url;link.textContent='▶ 영상 보기: '+url;
+    el.insertAdjacentElement('afterend',link);
+    el.addEventListener('click',function(){
+      if(el.querySelector('iframe'))return;
+      el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="'+title.trim()+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    });
+  });
+  // HTML5 게임: 플레이 누르면 이 페이지 위에 게임 창을 띄워 바로 실행
+  var modal=document.createElement('div');modal.className='modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+  modal.innerHTML='<div class="box"><div class="bar"><strong></strong><span class="note"></span>'+
+    '<button type="button" data-act="fs">전체화면</button><a target="_blank" rel="noopener">새 창에서 열기</a>'+
+    '<button type="button" data-act="close">닫기 ✕</button></div><div class="frame"></div></div>';
+  document.body.appendChild(modal);
+  var mFrame=modal.querySelector('.frame'), lastBtn=null;
+  function closeGame(){mFrame.innerHTML='';modal.classList.remove('open');document.body.style.overflow='';if(lastBtn)lastBtn.focus();}
+  function openGame(g){
+    var src=g.dataset.src, title=g.closest('article').querySelector('h3').firstChild.textContent.trim();
+    modal.classList.toggle('tall',g.dataset.shape==='tall');
+    modal.querySelector('strong').textContent=title;
+    modal.querySelector('.note').textContent=g.dataset.note||'';
+    modal.querySelector('a').href=src;
+    mFrame.innerHTML='<iframe src="'+src+'" title="'+title+' 플레이" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen></iframe>';
+    modal.classList.add('open');document.body.style.overflow='hidden';
+    modal.querySelector('[data-act=close]').focus();
+  }
+  modal.querySelector('[data-act=close]').addEventListener('click',closeGame);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeGame();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeGame();});
+  modal.querySelector('[data-act=fs]').addEventListener('click',function(){
+    var f=mFrame.querySelector('iframe'); if(f)(f.requestFullscreen||f.webkitRequestFullscreen).call(f);
+  });
+  document.querySelectorAll('.game[data-src]').forEach(function(g){
+    var btn=g.querySelector('.play');
+    btn.addEventListener('click',function(){lastBtn=btn;openGame(g);});
+    g.querySelector('.thumb').addEventListener('click',function(){lastBtn=btn;openGame(g);});
+    g.querySelector('.thumb').style.cursor='pointer';
+  });
+})();
+</script>
+</body>
+</html>
